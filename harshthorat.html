@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harsh Thorat | Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* =====================
+       CSS VARIABLES (Theme)
+    ===================== */
+    :root {
+      --bg:      #0b0c10;
+      --surface: #13151a;
+      --border:  #1f2330;
+      --accent:  #c8a97e;
+      --text:    #e8e4dc;
+      --muted:   #7a7f8e;
+      --white:   #ffffff;
+    }
+
+    /* =====================
+       GLOBAL RESET & BASE
+    ===================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* Shared section padding */
+    section {
+      padding: 80px 8%;
+    }
+
+    /* Shared heading style */
+    section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    section h2 span {
+      color: var(--accent);
+    }
+
+
+    /* =====================
+       NAVIGATION BAR
+    ===================== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 5%;
+      background: rgba(11, 12, 16, 0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+
+    /* =====================
+       HERO SECTION
+    ===================== */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      padding: 7rem 8% 4rem;
+      min-height: 100vh;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-content .subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-content .role {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-content .location {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+
+    /* Buttons */
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      padding: 0.65rem 1.4rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.8;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    /* Hero Photo */
+    .hero-photo-wrap {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hero-photo-wrap img {
+      width: 280px;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    /* Responsive Hero */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-photo-wrap {
+        justify-content: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+    }
+
+
+    /* =====================
+       ABOUT SECTION
+    ===================== */
+    #about {
+      background: var(--bg);
+    }
+
+    #about p.about-text {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+
+    .info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 14px 22px;
+      min-width: 190px;
+      border-radius: 6px;
+    }
+
+    .info-box strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .info-box span {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+
+    /* =====================
+       SKILLS SECTION
+    ===================== */
+    #skills {
+      background: var(--surface);
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .skill-tag {
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: 0.3s;
+      cursor: default;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+
+    /* =====================
+       PROJECTS SECTION
+    ===================== */
+    #projects {
+      background: var(--bg);
+    }
+
+    .projects-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 24px;
+      width: 270px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .card .icon {
+      font-size: 34px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+
+    /* =====================
+       CONTACT SECTION
+    ===================== */
+    #contact {
+      background: var(--surface);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .contact-item .icon {
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+
+    /* =====================
+       FOOTER
+    ===================== */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav>
+    <div class="logo">MyPortfolio</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero">
+
+    <div class="hero-content">
+      <p class="subtitle">Welcome to my portfolio</p>
+      <h1>Harsh Thorat</h1>
+      <p class="role">Full-Stack Developer &amp; AIML Engineering</p>
+      <p class="location"> Pune, India</p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+
+   <!-- Right Image -->
+        <div class="hero-photo-wrap">
+            <img src="h.jpg" alt="My Photo" class="right-img">
+            
+        </div>
+
+  </section>
+
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <section id="about">
+    <h2>About <span>Me</span></h2>
+
+    <p class="about-text">
+      Hello! I'm Harsh Thorat, a passionate web developer with experience
+      building clean and functional websites. I'm currently pursuing B.Tech
+      in Computer Science (AIML) and always open to new learning opportunities.
+    </p>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <strong>Name</strong>
+        <span>Harsh Thorat</span>
+      </div>
+      <div class="info-box">
+        <strong>Email</strong>
+        <span>harshmangeshthorat@gmail.com</span>
+      </div>
+      <div class="info-box">
+        <strong>Location</strong>
+        <span>Pune, India</span>
+      </div>
+      <div class="info-box">
+        <strong>Phone</strong>
+        <span>+91 9730812696</span>
+      </div>
+      <div class="info-box">
+        <strong>Degree</strong>
+        <span>B.Tech Computer Science (AIML)</span>
+      </div>
+      <div class="info-box">
+        <strong>Status</strong>
+        <span>Currently Pursuing</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== SKILLS SECTION ==================== -->
+  <section id="skills">
+    <h2>My <span>Skills</span></h2>
+
+    <div class="skills-grid">
+      <div class="skill-tag">HTML</div>
+      <div class="skill-tag">CSS</div>
+      <div class="skill-tag">Java</div>
+      <div class="skill-tag">C</div>
+      <div class="skill-tag">C++</div>
+      <div class="skill-tag">Python</div>
+      <div class="skill-tag">MySQL</div>
+      <div class="skill-tag">Git &amp; GitHub</div>
+      <div class="skill-tag">Power BI</div>
+      <div class="skill-tag">AI / ML</div>
+      <div class="skill-tag">Prompt Engineering</div>
+    </div>
+  </section>
+
+
+  <!-- ==================== PROJECTS SECTION ==================== -->
+  <section id="projects">
+    <h2>My <span>Projects</span></h2>
+
+    <div class="projects-grid">
+
+      <div class="card">
+        <div class="icon">😔</div>
+        <h3>Online Mood Tracker</h3>
+        <p>An AI chatbot that tracks the mood and stress levels of users and helps them overcome it.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Child Control Parenting App</h3>
+        <p>Helps parents monitor and control their child's screen time and internet exposure.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌐</div>
+        <h3>Portfolio Website</h3>
+        <p>This very portfolio — designed and coded completely from scratch using HTML, CSS.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact">
+    <h2>Contact <span>Me</span></h2>
+
+    <div class="contact-info">
+      <div class="contact-item">
+        <span class="icon">📧</span>
+        harshmangeshthorat@gmail.com
+      </div>
+      <div class="contact-item">
+        <span class="icon">📱</span>
+        +91 9730812696
+      </div>
+      <div class="contact-item">
+        <span class="icon">📍</span>
+        Pune, India
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    &copy; 2026 Harsh Thorat. All rights reserved.
+  </footer>
+
+</body>
+</html>
